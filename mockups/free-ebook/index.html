@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Free Ebook | Alys Murray — Layout preview</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=Parisienne&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #fdf8f3;
+      --paper: #f4eae0;
+      --wine: #722f37;
+      --ink: #2c2524;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--cream); font: 16px/1.7 Inter, sans-serif; }
+    a { color: inherit; text-underline-offset: 5px; }
+    nav { max-width: 1160px; margin: auto; padding: 19px 28px; display: flex; gap: 30px; align-items: center; }
+    nav a { text-decoration: none; font-size: 13px; text-transform: uppercase; font-weight: 500; letter-spacing: .04em; }
+    .brand { margin-right: auto; font: 600 26px var(--serif); letter-spacing: 0; text-transform: none; }
+    nav [aria-current], nav a:hover { color: var(--wine); text-decoration: underline; }
+    .preorder { background: var(--wine); color: white; border-radius: 30px; padding: 6px 17px; text-transform: none; }
+    .preorder:hover { color: white; }
+    header { border-bottom: 1px solid #e7dcd0; }
+    .split { display: grid; grid-template-columns: 44% 56%; background: linear-gradient(90deg,var(--paper) 44%,var(--cream) 44%); }
+    .offer { text-align: center; padding: 56px 36px; display: grid; justify-items: center; align-content: center; }
+    img { display: block; width: min(238px, 100%); height: auto; box-shadow: 0 16px 25px -10px #351a1990, 0 3px 6px #30191533; border-radius: 2px 5px 5px 2px; }
+    .letter { align-self: center; padding: 60px clamp(36px,6vw,108px); max-width: 790px; }
+    h1,h2,p { margin: 0; text-wrap: pretty; }
+    h1,h2 { font: 600 clamp(42px,4.1vw,66px)/1.06 var(--serif); color: var(--wine); }
+    .letter p { margin-top: 1.2em; font-size: clamp(16px,1.2vw,19px); }
+    .letter .signoff { font: italic 500 23px/1.25 var(--serif); margin-top: 1.6em; }
+    .signature { font: 42px/1.6 Parisienne, cursive; color: var(--wine); }
+    .signup { width: 100%; max-width: 400px; margin-top: 30px; }
+    .signup p { font-size: 16px; line-height: 1.5; max-width: 35ch; margin: 0 auto 16px; text-wrap: balance; }
+    .signup em { font-weight: 600; }
+    input,button { width: 100%; padding: 14px 22px; border-radius: 30px; font: 500 16px/1.45 Inter, sans-serif; }
+    input { background: var(--cream); border: 1px solid #b7a693; color: var(--ink); font-weight: 400; }
+    input::placeholder { color: #665952; }
+    button { margin-top: 10px; border: none; background: var(--wine); color: white; cursor: pointer; }
+    button:hover { background: #55232a; }
+    small { display: block; font-size: 13px; margin-top: 10px; color: #675850; }
+    .synopsis { border-top: 1px solid #d6bd9a; display: grid; grid-template-columns: 36% 1fr; gap: 6%; padding: 76px max(7vw, calc((100vw - 1080px)/2)); background: #0d332e; color: var(--cream); }
+    h2 { color: #f2d8a8; font-size: clamp(42px,4.5vw,68px); }
+    .synopsis p { margin-bottom: 1em; }
+    .synopsis a { display: inline-block; margin-top: 10px; font-weight: 500; color: #f2d8a8; }
+    footer { text-align: center; font: 600 26px var(--serif); padding: 34px; }
+    @media(max-width: 1060px) {
+      nav a:not(.brand,[aria-current],.preorder) { display: none; }
+    }
+    @media(max-width: 760px) {
+      nav { padding: 15px 20px; gap: 16px; }
+      .brand { font-size: 22px; }
+      nav a { font-size: 11px; }
+      .preorder { padding: 5px 11px; }
+      .split { display: block; background: var(--cream); }
+      .letter { padding: 46px 24px; }
+      .letter h1 { font-size: clamp(33px,10vw,44px); }
+      .offer { padding: 34px 24px 26px; background: var(--paper); }
+      img { width: min(46vw,195px); }
+      .signup { margin-top: 24px; }
+      .synopsis { display: block; padding: 46px 24px; }
+      h2 { margin-bottom: 24px; }
+      .letter .signoff { font-size: 21px; }
+    }
+    @media(max-width:360px) { nav .preorder { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Main">
+      <a class="brand" href="https://alysmurray.com/">Alys Murray</a>
+      <a href="https://alysmurray.com/">Home</a>
+      <a href="https://alysmurray.com/screenwriting/">Screenwriting</a>
+      <a href="https://alysmurray.com/directing/">Directing</a>
+      <a href="https://alysmurray.com/novels/">Novels</a>
+      <a href="#newsletter" aria-current="page">Free Ebook</a>
+      <a href="https://alysmurray.com/media/">Media</a>
+      <a href="https://alysmurray.com/about/">About</a>
+      <a href="https://alysmurray.com/contact/">Contact</a>
+      <a class="preorder" href="https://alysmurray.com/the-girlfriend-exxxperience/">Pre-order</a>
+    </nav>
+  </header>
+  <main>
+    <div class="split">
+      <section class="offer" aria-label="Free ebook">
+        <img src="../../public/images/books/full/her-second-coming.png" width="512" height="800" alt="Her Second Coming by Alys Murray">
+        <form class="signup" id="newsletter">
+          <p>Join my newsletter and get a free copy of <em>Her Second Coming</em>.</p>
+          <input aria-label="Email address" type="email" placeholder="Email address" autocomplete="email" required>
+          <button>Get My Free Ebook!</button>
+          <small role="status">Unsubscribe anytime.</small>
+        </form>
+      </section>
+      <article class="letter">
+        <h1>Dear Reader Friend,</h1>
+        <p>Want to stay up to date on all things Alys Murray? Want exclusive sneak peaks at her upcoming releases, subscriber-only giveaways, and piping hot tea from her world of romance?</p>
+        <p>Or do you care about none of that and just want a free ebook where a former pastor’s kid rails her childhood sweetheart until he has no choice but to renounce religion and spend the rest of his life worshiping between her legs?</p>
+        <p>Then you’re in the right place! Sign up below for my newsletter, and you’ll receive all of the above.</p>
+        <p class="signoff">Your Humble Purveyor of Romantic Fantasies,</p>
+        <div class="signature">Alys Murray</div>
+      </article>
+    </div>
+    <section class="synopsis">
+      <h2>Her Second Coming</h2>
+      <div>
+        <p>Eight years ago, Semple Worvey walked away from her father’s megachurch…and the boy she loved there. Leaving him behind broke her heart. She vowed never to love again.</p>
+        <p>Eight years ago, Wyatt Evers lost the love of his life…and took a job at her father’s church, hoping that if he stayed, she’d come back to him someday.</p>
+        <p>Now, Semple Worvey is back, alright. But she’s not here for a weepy reunion. She found out her high school sweetheart is about to take over her father’s church, and she’ll do anything to stop that.</p>
+        <p><em>Even seduce him.</em></p>
+        <p>She just has to make sure she keeps her legs open…and her heart closed. Because Wyatt broke her heart once, and she’s not letting him break it again.</p>
+        <a href="#newsletter">Get my free ebook</a>
+      </div>
+    </section>
+  </main>
+  <footer>Alys Murray</footer>
+  <script>
+    document.querySelector('form').addEventListener('submit', event => {
+      event.preventDefault();
+      event.currentTarget.querySelector('small').textContent = 'Preview only. No email was sent.';
+    });
+  </script>
+</body>
+</html>

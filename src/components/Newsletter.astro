@@ -25,22 +25,25 @@ const signupUrl = 'https://assets.mailerlite.com/jsonp/2881410/forms/20760331996
       href={`${base}free-ebook/#newsletter`}>Get My Free Ebook!</a>
   </aside>
 ) : (
-  <section id="newsletter" aria-labelledby="signup-title" class="mt-10 scroll-mt-24 border-t border-rose-light pt-8">
+  <section id="newsletter" aria-labelledby="signup-title" class="mt-6 scroll-mt-24 w-full max-w-[400px]">
     <div id="mlb2-50283495" class="ml-subscribe-form ml-subscribe-form-50283495">
-      <h2 id="signup-title" class="text-3xl font-semibold text-burgundy sm:text-4xl">The Best Flings in Life are Free...</h2>
-      <form class="ml-block-form mt-5" action={`${signupUrl}/subscribe`} method="post">
+      <h2 id="signup-title" class="text-2xl font-semibold text-burgundy">The Best Flings in Life are Free...</h2>
+      <p class="mt-2 text-base text-balance">Join my newsletter and get a free copy of <em class="font-semibold">Her Second Coming</em>.</p>
+      <form class="ml-block-form mt-4" action={`${signupUrl}/subscribe`} method="post">
         <div class="ml-field-group ml-field-email ml-validate-email ml-validate-required">
-          <label for="reader-email" class="block mb-2 text-sm font-medium">Email address</label>
+          <label for="reader-email" class="sr-only">Email address</label>
           <input id="reader-email" name="fields[email]" type="email" autocomplete="email" required
-            class="w-full rounded-lg border border-rose-dark bg-white px-4 py-3 text-base focus:outline-burgundy" />
+            placeholder="Email address"
+            class="w-full rounded-full border border-rose-dark bg-cream px-5 py-3 text-base placeholder:text-charcoal-light focus:outline-burgundy" />
           <p class="validation text-sm text-burgundy" role="alert">Enter a valid email address.</p>
         </div>
         <input type="hidden" name="ml-submit" value="1" />
         <input type="hidden" name="anticsrf" value="true" />
-        <div class="mt-4">
+        <div class="mt-2.5">
           <button type="submit" class="primary site-button w-full bg-burgundy text-cream hover:bg-burgundy-dark cursor-pointer">Get My Free Ebook!</button>
           <button disabled type="button" style="display:none" class="loading site-button w-full bg-burgundy text-cream">Signing up…</button>
         </div>
+        <p class="mt-2 text-[13px] text-charcoal-light">Unsubscribe anytime.</p>
         <p class="ml-server-error mt-3 text-burgundy" role="alert" style="display:none"></p>
       </form>
       <p id="newsletter-success" role="status" class="mt-4" hidden>Thank you! You have successfully joined our subscriber list.</p>

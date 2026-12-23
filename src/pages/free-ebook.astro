@@ -12,34 +12,80 @@ const base = import.meta.env.BASE_URL;
   image={cover}
   imageWidth={512}
   imageHeight={800}>
-  <section class="section-space px-6" aria-labelledby="reader-letter">
-    <div class="mx-auto max-w-2xl">
-      <h1 id="reader-letter" class="mb-6 text-burgundy">Dear Reader Friend,</h1>
-      <p>Want to stay up to date on all things Alys Murray? Want exclusive sneak peaks at her upcoming releases, subscriber-only giveaways, and piping hot tea from her world of romance? Or do you care about none of that and just want a free ebook where a former pastor’s kid rails her childhood sweetheart until he has no choice but to renounce religion and spend the rest of his life worshiping between her legs? Then you’re in the right place! Sign up below for my newsletter, and you’ll receive all of the above.</p>
-      <p class="mt-5">Your Humble Purveyor of Romantic Fantasies,<br />Alys Murray</p>
+  <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Parisienne&display=swap" />
+  <div class="split">
+    <div class="offer">
+      <img src={`${base}${cover}`} alt="Her Second Coming by Alys Murray" width="512" height="800" />
       <Newsletter />
     </div>
-  </section>
+    <article class="letter" aria-labelledby="reader-letter">
+      <h1 id="reader-letter" class="mb-6 text-burgundy">Dear Reader Friend,</h1>
+      <p>Want to stay up to date on all things Alys Murray? Want exclusive sneak peaks at her upcoming releases, subscriber-only giveaways, and piping hot tea from her world of romance?</p>
+      <p>Or do you care about none of that and just want a free ebook where a former pastor’s kid rails her childhood sweetheart until he has no choice but to renounce religion and spend the rest of his life worshiping between her legs?</p>
+      <p>Then you’re in the right place! Sign up below for my newsletter, and you’ll receive all of the above.</p>
+      <p class="signoff">Your Humble Purveyor of Romantic Fantasies, <span class="signature">Alys Murray</span></p>
+    </article>
+  </div>
 
-  <section class="section-space bg-cream-dark px-6" aria-labelledby="ebook-title">
-    <div class="mx-auto grid max-w-5xl items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12">
-      <img
-        src={`${base}${cover}`}
-        alt="Her Second Coming by Alys Murray, book cover"
-        width="512"
-        height="800"
-        loading="lazy"
-        decoding="async"
-        class="mx-auto h-auto w-full max-w-80 rounded-sm shadow-lg"
-      />
-      <div class="space-y-4">
-        <h2 id="ebook-title" class="mb-5 text-burgundy">Her Second Coming</h2>
-        <p>Eight years ago, Semple Worvey walked away from her father’s megachurch…and the boy she loved there. Leaving him behind broke her heart. She vowed never to love again.</p>
-        <p>Eight years ago, Wyatt Evers lost the love of his life…and took a job at her father’s church, hoping that if he stayed, she’d come back to him someday.</p>
-        <p>Now, Semple Worvey is back, alright. But she’s not here for a weepy reunion. She found out her high school sweetheart is about to take over her father’s church, and she’ll do anything to stop that.</p>
-        <p>Even seduce him.</p>
-        <p>She just has to make sure she keeps her legs open…and her heart closed. Because Wyatt broke her heart once, and she’s not letting him break it again.</p>
-      </div>
+  <section class="synopsis" aria-labelledby="ebook-title">
+    <h2 id="ebook-title" class="mb-5 text-burgundy">Her Second Coming</h2>
+    <div class="space-y-4">
+      <p>Eight years ago, Semple Worvey walked away from her father’s megachurch…and the boy she loved there. Leaving him behind broke her heart. She vowed never to love again.</p>
+      <p>Eight years ago, Wyatt Evers lost the love of his life…and took a job at her father’s church, hoping that if he stayed, she’d come back to him someday.</p>
+      <p>Now, Semple Worvey is back, alright. But she’s not here for a weepy reunion. She found out her high school sweetheart is about to take over her father’s church, and she’ll do anything to stop that.</p>
+      <p>Even seduce him.</p>
+      <p>She just has to make sure she keeps her legs open…and her heart closed. Because Wyatt broke her heart once, and she’s not letting him break it again.</p>      <a href="#newsletter" class="inline-block underline underline-offset-4 font-medium">Get my free ebook</a>
     </div>
   </section>
 </Layout>
+
+<style>
+  .split {
+    display: grid;
+    grid-template-columns: 44% 56%;
+  }
+  .offer {
+    background: #f4eae0;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    text-align: center;
+    padding: 48px 36px;
+  }
+  .offer img {
+    width: min(238px, 100%);
+    height: auto;
+    border-radius: 2px 5px 5px 2px;
+    box-shadow: 0 16px 25px -10px #351a1990, 0 3px 6px #30191533;
+  }
+  .letter {
+    align-self: center;
+    padding: 60px clamp(36px, 6vw, 108px);
+    max-width: 790px;
+  }
+  h1, h2 { font-size: clamp(42px, 4.1vw, 66px); line-height: 1.06; }
+  .letter p { margin-top: 1.2em; font-size: clamp(16px, 1.2vw, 19px); }
+  .letter .signoff { font: italic 500 23px/1.25 var(--font-serif); margin-top: 1.6em; }
+  .signature { display: block; font: 42px/1.6 Parisienne, cursive; color: var(--color-burgundy); }
+  .synopsis {
+    border-top: 1px solid #d6bd9a;
+    display: grid;
+    grid-template-columns: 36% 1fr;
+    gap: 6%;
+    padding: 76px max(7vw, calc((100vw - 1080px)/2));
+    background: #0d332e;
+    color: var(--color-cream);
+  }
+  .synopsis h2, .synopsis a { color: #f2d8a8; }
+  .synopsis h2 { font-size: clamp(42px, 4.5vw, 68px); font-weight: 600; }
+  .synopsis p { font-size: 1rem; }
+  @media (max-width: 760px) {
+    .split, .synopsis { display: block; }
+    .offer { padding: 34px 24px 26px; }
+    .offer img { width: min(46vw, 195px); }
+    .letter, .synopsis { padding: 46px 24px; }
+    h1 { font-size: clamp(33px, 10vw, 44px); }
+    .letter .signoff { font-size: 21px; }
+    h2 { margin-bottom: 24px; }
+  }
+</style>

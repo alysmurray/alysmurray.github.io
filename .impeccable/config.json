@@ -20,6 +20,21 @@
         ],
         "createdAt": "2026-11-26T21:54:51.415Z",
         "reason": "User confirmed mockup option 1 in the existing author website cream, navy and burgundy palette."
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-23T00:13:05.735Z",
+        "reason": "Codex review: Inter is the established body font in src/styles/global.css paired with Cormorant Garamond. Layout loads the same pairing for standard and noscript visitors."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "mockups/free-ebook/index.html"
+        ],
+        "createdAt": "2026-12-23T00:49:05.339Z",
+        "reason": "Codex review: the ebook mockup deliberately matches the author site's #FDF8F3 cream token in src/styles/global.css and pairs it with the book cover's green and gold."
       }
     ]
   }
