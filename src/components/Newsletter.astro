@@ -1,4 +1,6 @@
 ---
+import EbookIntro from './EbookIntro.astro';
+
 interface Props {
   automatic?: boolean;
 }
@@ -25,11 +27,10 @@ const signupUrl = 'https://assets.mailerlite.com/jsonp/2881410/forms/20760331996
       href={`${base}free-ebook/#newsletter`}>Get My Free Ebook!</a>
   </aside>
 ) : (
-  <section id="newsletter" aria-labelledby="signup-title" class="mt-6 scroll-mt-24 w-full max-w-[400px]">
+  <section id="newsletter" aria-label="Newsletter signup" class="mt-5 border-t border-rose-light pt-4 scroll-mt-24 w-full">
     <div id="mlb2-50283495" class="ml-subscribe-form ml-subscribe-form-50283495">
-      <h2 id="signup-title" class="text-2xl font-semibold text-burgundy">The Best Flings in Life are Free...</h2>
-      <p class="mt-2 text-base text-balance">Join my newsletter and get a free copy of <em class="font-semibold">Her Second Coming</em>.</p>
-      <form class="ml-block-form mt-4" action={`${signupUrl}/subscribe`} method="post">
+      <div class="hidden min-[800px]:block mb-3"><EbookIntro /></div>
+      <form class="ml-block-form text-center" action={`${signupUrl}/subscribe`} method="post">
         <div class="ml-field-group ml-field-email ml-validate-email ml-validate-required">
           <label for="reader-email" class="sr-only">Email address</label>
           <input id="reader-email" name="fields[email]" type="email" autocomplete="email" required
