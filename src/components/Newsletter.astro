@@ -1,0 +1,160 @@
+---
+interface Props {
+  automatic?: boolean;
+}
+
+const { automatic = false } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const signupUrl = 'https://assets.mailerlite.com/jsonp/2881410/forms/207603319966794842';
+---
+
+{automatic ? (
+  <aside id="newsletter-offer" hidden aria-label="Free ebook newsletter signup"
+    class="offer fixed bottom-3 right-3 z-40 w-[min(376px,calc(100%-1.5rem))] rounded-xl bg-cream shadow-xl sm:bottom-6 sm:right-6">
+    <button type="button" id="dismiss-newsletter" aria-label="Dismiss newsletter"
+      class="absolute top-1 right-1 size-10 text-3xl cursor-pointer text-burgundy">×</button>
+    <a href={`${base}free-ebook/`} aria-label="Read about Her Second Coming" class="cover">
+      <img src={`${base}images/books/full/her-second-coming.png`} width="96" height="150"
+        class="w-full rounded-sm shadow-md" alt="Her Second Coming by Alys Murray" />
+    </a>
+    <div class="pr-4">
+      <h2 class="font-serif text-2xl font-semibold text-burgundy sm:text-3xl">Her Second Coming</h2>
+      <p class="mt-1 text-sm leading-snug text-charcoal-light">Join my newsletter for a free copy<span class="hidden sm:inline">, sneak peeks and subscriber-only giveaways</span>.</p>
+    </div>
+    <a class="site-button bg-burgundy text-cream hover:bg-burgundy-dark"
+      href={`${base}free-ebook/#newsletter`}>Get My Free Ebook!</a>
+  </aside>
+) : (
+  <section id="newsletter" aria-labelledby="signup-title" class="mt-10 scroll-mt-24 border-t border-rose-light pt-8">
+    <div id="mlb2-50283495" class="ml-subscribe-form ml-subscribe-form-50283495">
+      <h2 id="signup-title" class="text-3xl font-semibold text-burgundy sm:text-4xl">The Best Flings in Life are Free...</h2>
+      <form class="ml-block-form mt-5" action={`${signupUrl}/subscribe`} method="post">
+        <div class="ml-field-group ml-field-email ml-validate-email ml-validate-required">
+          <label for="reader-email" class="block mb-2 text-sm font-medium">Email address</label>
+          <input id="reader-email" name="fields[email]" type="email" autocomplete="email" required
+            class="w-full rounded-lg border border-rose-dark bg-white px-4 py-3 text-base focus:outline-burgundy" />
+          <p class="validation text-sm text-burgundy" role="alert">Enter a valid email address.</p>
+        </div>
+        <input type="hidden" name="ml-submit" value="1" />
+        <input type="hidden" name="anticsrf" value="true" />
+        <div class="mt-4">
+          <button type="submit" class="primary site-button w-full bg-burgundy text-cream hover:bg-burgundy-dark cursor-pointer">Get My Free Ebook!</button>
+          <button disabled type="button" style="display:none" class="loading site-button w-full bg-burgundy text-cream">Signing up…</button>
+        </div>
+        <p class="ml-server-error mt-3 text-burgundy" role="alert" style="display:none"></p>
+      </form>
+      <p id="newsletter-success" role="status" class="mt-4" hidden>Thank you! You have successfully joined our subscriber list.</p>
+    </div>
+    <script is:inline defer src="https://groot.mailerlite.com/js/w/webforms.min.js?v6332a7a4d14b62ac7a934a2e54b967a2"></script>
+  </section>
+)}
+
+<script is:inline>
+  (() => {
+    const panel = document.getElementById('newsletter-offer');
+    const placement = panel ? 'slide_in' : 'ebook_page';
+    const key = 'alys-newsletter';
+
+    function track(event) {
+      window.gtag?.('event', event, { placement });
+    }
+
+    function remember(value) {
+      try {
+        localStorage.setItem(key, value);
+      } catch {
+        // The current page still remembers a dismissal when storage is disabled.
+      }
+    }
+
+    function suppressed() {
+      try {
+        const saved = localStorage.getItem(key);
+        return saved === 'subscribed' || Number(saved) > Date.now() ||
+          document.cookie.includes('mailerlite_forms_submitted_207499055551481173=');
+      } catch {
+        return false;
+      }
+    }
+
+    if (!panel) {
+      const form = document.querySelector('#newsletter form');
+      const success = document.getElementById('newsletter-success');
+      const observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          track('newsletter_form_view');
+          observer.disconnect();
+        }
+      });
+      observer.observe(form);
+      fetch(form.action.replace(/subscribe$/, 'takel')).catch(() => {});
+
+      window.ml_webform_success_50283495 = () => {
+        if (!success.hidden) return;
+        form.hidden = true;
+        success.hidden = false;
+        remember('subscribed');
+        track('newsletter_signup');
+      };
+      return;
+    }
+
+    function dismiss() {
+      panel.hidden = true;
+      remember(String(Date.now() + 14 * 86400000));
+      track('newsletter_popup_dismiss');
+    }
+
+    if (suppressed()) return;
+    const preorder = document.querySelector('[data-preorder]');
+    document.getElementById('dismiss-newsletter').addEventListener('click', dismiss);
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !panel.hidden) dismiss();
+    });
+    window.addEventListener('pageshow', () => {
+      if (suppressed()) panel.hidden = true;
+    });
+
+    function onScroll() {
+      if (preorder.getBoundingClientRect().bottom > 80) return;
+      window.removeEventListener('scroll', onScroll);
+      if (suppressed()) return;
+      panel.hidden = false;
+      track('newsletter_popup_view');
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+  })();
+</script>
+
+<style>
+  .validation { display: none; }
+  .ml-error .validation { display: block; }
+
+  .offer {
+    max-height: calc(100dvh - 6rem);
+    overflow-y: auto;
+    padding: 1.5rem;
+  }
+  .offer:not([hidden]) {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 1rem;
+    align-items: center;
+  }
+  .offer .site-button { grid-column: 1 / -1; }
+  @media (max-width: 639px) {
+    .offer:not([hidden]) {
+      grid-template-columns: 4rem 1fr;
+      padding: .875rem;
+      gap: .5rem .875rem;
+    }
+    .cover { grid-row: span 2; }
+    .offer .site-button { grid-column: 2; min-height: 2.75rem; padding: .5rem; font-size: .875rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .offer { animation: enter 300ms ease-out; }
+    @keyframes enter {
+      from { transform: translateY(1.5rem); opacity: 0; }
+    }
+  }
+</style>

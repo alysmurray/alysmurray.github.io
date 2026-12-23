@@ -1,0 +1,45 @@
+---
+import Newsletter from '../components/Newsletter.astro';
+import Layout from '../layouts/Layout.astro';
+
+const cover = 'images/books/full/her-second-coming.png';
+const base = import.meta.env.BASE_URL;
+---
+
+<Layout
+  title="Free Ebook! | Alys Murray"
+  description="Sign up for Alys Murray’s newsletter to get a free copy of Her Second Coming, plus sneak peeks and subscriber-only giveaways."
+  image={cover}
+  imageWidth={512}
+  imageHeight={800}>
+  <section class="section-space px-6" aria-labelledby="reader-letter">
+    <div class="mx-auto max-w-2xl">
+      <h1 id="reader-letter" class="mb-6 text-burgundy">Dear Reader Friend,</h1>
+      <p>Want to stay up to date on all things Alys Murray? Want exclusive sneak peaks at her upcoming releases, subscriber-only giveaways, and piping hot tea from her world of romance? Or do you care about none of that and just want a free ebook where a former pastor’s kid rails her childhood sweetheart until he has no choice but to renounce religion and spend the rest of his life worshiping between her legs? Then you’re in the right place! Sign up below for my newsletter, and you’ll receive all of the above.</p>
+      <p class="mt-5">Your Humble Purveyor of Romantic Fantasies,<br />Alys Murray</p>
+      <Newsletter />
+    </div>
+  </section>
+
+  <section class="section-space bg-cream-dark px-6" aria-labelledby="ebook-title">
+    <div class="mx-auto grid max-w-5xl items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12">
+      <img
+        src={`${base}${cover}`}
+        alt="Her Second Coming by Alys Murray, book cover"
+        width="512"
+        height="800"
+        loading="lazy"
+        decoding="async"
+        class="mx-auto h-auto w-full max-w-80 rounded-sm shadow-lg"
+      />
+      <div class="space-y-4">
+        <h2 id="ebook-title" class="mb-5 text-burgundy">Her Second Coming</h2>
+        <p>Eight years ago, Semple Worvey walked away from her father’s megachurch…and the boy she loved there. Leaving him behind broke her heart. She vowed never to love again.</p>
+        <p>Eight years ago, Wyatt Evers lost the love of his life…and took a job at her father’s church, hoping that if he stayed, she’d come back to him someday.</p>
+        <p>Now, Semple Worvey is back, alright. But she’s not here for a weepy reunion. She found out her high school sweetheart is about to take over her father’s church, and she’ll do anything to stop that.</p>
+        <p>Even seduce him.</p>
+        <p>She just has to make sure she keeps her legs open…and her heart closed. Because Wyatt broke her heart once, and she’s not letting him break it again.</p>
+      </div>
+    </div>
+  </section>
+</Layout>

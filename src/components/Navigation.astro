@@ -9,6 +9,7 @@ const navLinks = [
   { href: `${base}screenwriting/`, label: 'Screenwriting' },
   { href: `${base}directing/`, label: 'Directing' },
   { href: `${base}novels/`, label: 'Novels' },
+  { href: `${base}free-ebook/`, label: 'Free Ebook' },
   { href: `${base}media/`, label: 'Media' },
   { href: `${base}about/`, label: 'About' },
   { href: `${base}contact/`, label: 'Contact' },
@@ -41,8 +42,9 @@ function isActive(href: string) {
           <li>
             <a
               href={link.href}
+              aria-current={isActive(link.href) ? "page" : undefined}
               class:list={[
-                "text-sm font-medium tracking-wide uppercase transition-colors relative",
+                "text-sm font-medium tracking-wide uppercase transition-colors relative hover:underline underline-offset-4",
                 (link.href === base || isActive(link.href))
                   ? "text-burgundy"
                   : "text-charcoal-light hover:text-burgundy"
@@ -97,6 +99,7 @@ function isActive(href: string) {
           <li>
             <a
               href={link.href}
+              aria-current={isActive(link.href) ? "page" : undefined}
               class:list={[
                 "block py-2 text-base font-medium transition-colors",
                 (link.href === base || isActive(link.href))

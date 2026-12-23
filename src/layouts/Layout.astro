@@ -34,7 +34,7 @@ const ogImage = new URL(`${base}${image}`, siteUrl).href;
 
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-WT3PVGJPK3"></script>
-    <script>
+    <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
@@ -91,7 +91,7 @@ const ogImage = new URL(`${base}${image}`, siteUrl).href;
       "jobTitle": ["Screenwriter", "Novelist", "Director"],
       "description": "A writer-director of crowd-pleasing genre fare for the romantic in all of us.",
       "sameAs": [
-        "https://www.instagram.com/writeralysmurray",
+        "https://www.instagram.com/alysmurraybooks/",
         "https://twitter.com/writeralys"
       ],
       "knowsAbout": ["Screenwriting", "Romance Novels", "Film Direction", "Hallmark Movies"],
@@ -146,8 +146,12 @@ const ogImage = new URL(`${base}${image}`, siteUrl).href;
         const href = link.href || '';
         const text = link.textContent || '';
 
-        // Track pre-order page visits
-        if (href.includes('a-little-buzzed') && !href.includes('http')) {
+        const local = link.origin === location.origin;
+        if (local && link.pathname.endsWith('/free-ebook/')) {
+          gtag('event', 'free_ebook_click', { placement: link.closest('nav') ? 'navigation' : 'slide_in' });
+        }
+
+        if (local && link.pathname.endsWith('/the-girlfriend-exxxperience/')) {
           if (typeof gtag === 'function') {
             gtag('event', 'preorder_click', {
               link_text: text.trim(),

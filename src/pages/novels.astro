@@ -1,4 +1,5 @@
 ---
+import Newsletter from '../components/Newsletter.astro';
 import Layout from '../layouts/Layout.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import BookCard from '../components/BookCard.astro';
@@ -107,7 +108,7 @@ const books = [
   </section>
 
   <!-- Featured preorder -->
-  <section class="py-16 bg-burgundy text-cream">
+  <section data-preorder class="py-16 bg-burgundy text-cream">
     <!-- Source: title, cover, date and synopsis hook from https://www.penguinrandomhouse.com/books/769297/the-girlfriend-exxxperience-by-alys-murray/; hook copied verbatim from the new book page. "Pre-order" label requested by user. -->
     <div class="max-w-6xl mx-auto px-6">
       <div class="flex flex-col md:flex-row items-center gap-8 md:gap-12">
@@ -169,35 +170,5 @@ const books = [
     </div>
   </section>
 
-  <!-- Newsletter paused at user request until signup is connected; original copy retained below. -->
-  {/*
-  <section class="py-24 bg-cream-dark">
-    <div class="max-w-2xl mx-auto px-6 text-center">
-      <SectionHeader
-        label="Stay Updated"
-        title="Join the Mailing List"
-        description="Be the first to know about new releases, exclusive content, and special offers."
-      />
-
-      <form class="mt-12 flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-        <input
-          type="email"
-          placeholder="Enter your email"
-          class="flex-1 px-6 py-3 rounded-full border border-rose-light bg-cream focus:outline-none focus:border-burgundy transition-colors"
-          required
-        />
-        <button
-          type="submit"
-          class="px-8 py-3 bg-burgundy text-cream rounded-full font-medium hover:bg-burgundy-dark transition-colors"
-        >
-          Subscribe
-        </button>
-      </form>
-
-      <p class="text-charcoal-light text-sm mt-4">
-        No spam, ever. Unsubscribe anytime.
-      </p>
-    </div>
-  </section>
-  */}
+  <Newsletter automatic />
 </Layout>
