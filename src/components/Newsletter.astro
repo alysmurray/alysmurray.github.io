@@ -40,11 +40,11 @@ const signupUrl = 'https://assets.mailerlite.com/jsonp/2881410/forms/20760331996
         </div>
         <input type="hidden" name="ml-submit" value="1" />
         <input type="hidden" name="anticsrf" value="true" />
-        <div class="mt-2.5">
+        <div>
           <button type="submit" class="primary site-button w-full bg-burgundy text-cream hover:bg-burgundy-dark cursor-pointer">Get My Free Ebook!</button>
           <button disabled type="button" style="display:none" class="loading site-button w-full bg-burgundy text-cream">Signing up…</button>
         </div>
-        <p class="mt-2 text-[13px] text-charcoal-light">Confirm by email to get your ebook. Unsubscribe anytime.</p>
+        <p class="text-[13px] text-charcoal-light">Confirm by email to get your ebook. Unsubscribe anytime.</p>
         <p class="ml-server-error mt-3 text-burgundy" role="alert" style="display:none"></p>
       </form>
       <div id="newsletter-success" hidden tabindex="-1" class="mt-4 rounded-xl bg-cream-dark p-5 scroll-mt-24">
@@ -137,6 +137,20 @@ const signupUrl = 'https://assets.mailerlite.com/jsonp/2881410/forms/20760331996
 </script>
 
 <style>
+  #newsletter { container-type: inline-size; }
+  .ml-block-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .625rem;
+    align-items: start;
+  }
+  #reader-email { min-height: var(--button-height); }
+  .ml-block-form > p { grid-column: 1 / -1; max-width: none; }
+  @container (min-width: 28rem) {
+    .ml-block-form { grid-template-columns: minmax(0, 3fr) minmax(12rem, 2fr); }
+    .ml-block-form .site-button { padding-inline: 1rem; }
+  }
+
   .validation { display: none; }
   .ml-error .validation { display: block; }
 
