@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BookLinks from '../components/BookLinks.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<Layout title="Her Second Coming | Alys Murray" description="A Free Ebook from Alys Murray!">
+  <meta slot="head" name="robots" content="noindex" />
+  <!-- Public destination after double opt-in. A visit alone cannot verify confirmation. -->
+  <section class="bg-cream-dark px-6 py-12 md:py-20">
+    <div class="mx-auto flex max-w-4xl flex-col items-center gap-7 md:flex-row md:gap-16">
+      <img src={`${base}images/books/full/her-second-coming.png`} width="512" height="800"
+        alt="Her Second Coming by Alys Murray" class="w-28 rounded-sm shadow-xl md:w-52" />
+      <div class="text-center md:text-left">
+        <!-- Greeting and email subject from Alys’s existing ebook delivery email. -->
+        <h1 class="text-3xl text-burgundy text-balance sm:text-5xl">Thank you for joining my newsletter crew, my new reader friend!</h1>
+        <p class="mt-5">Check your inbox for <strong>“A Free Ebook from Alys Murray!”</strong></p>
+        <p class="mt-1 text-base">Her Second Coming · PDF &amp; EPUB</p>
+      </div>
+    </div>
+  </section>
+  <BookLinks />
+</Layout>

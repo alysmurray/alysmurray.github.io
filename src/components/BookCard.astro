@@ -9,7 +9,7 @@ interface Props {
 const { title, genre, bestseller = false, coverImage } = Astro.props;
 ---
 
-<div class="group">
+<div class="group grid row-span-3 grid-rows-subgrid gap-y-0">
   <!-- Book Cover -->
   <div class="relative aspect-[2/3] rounded-lg overflow-hidden bg-gradient-to-br from-rose-light/50 to-cream-dark mb-4 shadow-md group-hover:shadow-xl transition-shadow">
     {coverImage ? (
@@ -45,6 +45,6 @@ const { title, genre, bestseller = false, coverImage } = Astro.props;
     {title}
   </h3>
   {genre && (
-    <p class="text-charcoal-light text-sm mt-1">{genre}</p>
+    <p class="text-charcoal-light text-sm mt-1 text-balance">{genre}</p>
   )}
 </div>

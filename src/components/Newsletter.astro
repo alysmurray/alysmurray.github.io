@@ -24,7 +24,7 @@ const signupUrl = 'https://assets.mailerlite.com/jsonp/2881410/forms/20760331996
       <p class="mt-1 text-sm leading-snug text-charcoal-light">Join my newsletter for a free copy<span class="hidden sm:inline">, sneak peeks and subscriber-only giveaways</span>.</p>
     </div>
     <a class="site-button bg-burgundy text-cream hover:bg-burgundy-dark"
-      href={`${base}free-ebook/#newsletter`}>Get My Free Ebook!</a>
+      href={`${base}free-ebook/`}>Get My Free Ebook!</a>
   </aside>
 ) : (
   <section id="newsletter" aria-label="Newsletter signup" class="mt-5 border-t border-rose-light pt-4 scroll-mt-24 w-full">
@@ -44,10 +44,14 @@ const signupUrl = 'https://assets.mailerlite.com/jsonp/2881410/forms/20760331996
           <button type="submit" class="primary site-button w-full bg-burgundy text-cream hover:bg-burgundy-dark cursor-pointer">Get My Free Ebook!</button>
           <button disabled type="button" style="display:none" class="loading site-button w-full bg-burgundy text-cream">Signing up…</button>
         </div>
-        <p class="mt-2 text-[13px] text-charcoal-light">Unsubscribe anytime.</p>
+        <p class="mt-2 text-[13px] text-charcoal-light">Confirm by email to get your ebook. Unsubscribe anytime.</p>
         <p class="ml-server-error mt-3 text-burgundy" role="alert" style="display:none"></p>
       </form>
-      <p id="newsletter-success" role="status" class="mt-4" hidden>Thank you! You have successfully joined our subscriber list.</p>
+      <div id="newsletter-success" hidden tabindex="-1" class="mt-4 rounded-xl bg-cream-dark p-5 scroll-mt-24">
+        <h2 class="font-serif text-2xl text-burgundy">Confirm your email address</h2>
+        <p class="mt-2">Check your inbox for <strong>“Confirmation email”</strong> and click the confirmation link.</p>
+        <p class="mt-2 text-sm">Can’t find the email? Check your spam or Promotions folder.</p>
+      </div>
     </div>
     <script is:inline defer src="https://groot.mailerlite.com/js/w/webforms.min.js?v6332a7a4d14b62ac7a934a2e54b967a2"></script>
   </section>
@@ -75,7 +79,7 @@ const signupUrl = 'https://assets.mailerlite.com/jsonp/2881410/forms/20760331996
       try {
         const saved = localStorage.getItem(key);
         return saved === 'subscribed' || Number(saved) > Date.now() ||
-          document.cookie.includes('mailerlite_forms_submitted_207499055551481173=');
+          document.cookie.includes('mailerlite_forms_submitted_207603319966794842=');
       } catch {
         return false;
       }
@@ -97,8 +101,10 @@ const signupUrl = 'https://assets.mailerlite.com/jsonp/2881410/forms/20760331996
         if (!success.hidden) return;
         form.hidden = true;
         success.hidden = false;
-        remember('subscribed');
-        track('newsletter_signup');
+        // MailerLite accepted the request. Confirmation happens later by email.
+        remember(String(Date.now() + 14 * 86400000));
+        track('newsletter_signup_request');
+        success.focus();
       };
       return;
     }

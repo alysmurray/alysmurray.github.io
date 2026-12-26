@@ -183,3 +183,28 @@
   .group:hover, .group:hover img, .group:hover h3, .group:hover svg,
   img[class*="transition-transform"]:hover { transform: none; }
 }
+
+/* Shared book feature lighting, based on A Little Buzzed. */
+.book-backdrop {
+  @apply relative isolate overflow-hidden bg-[#243551];
+}
+.book-backdrop::before, .book-backdrop::after, .book-glow::before {
+  content: "";
+  @apply absolute -z-10 pointer-events-none;
+}
+.book-backdrop::before {
+  @apply top-10 left-10 size-64 rounded-full bg-white/10 blur-3xl;
+}
+.book-backdrop::after {
+  @apply bottom-10 right-10 size-96 rounded-full bg-rose/10 blur-3xl;
+}
+.book-glow {
+  @apply relative isolate;
+}
+.book-glow::before {
+  @apply -inset-4 rounded-3xl bg-white/20 blur-xl;
+}
+.book-synopsis > div { max-width: calc(62ch + 3rem); }
+@media (max-width: 29rem) {
+  .retailer-heading { min-height: 2lh; display: grid; place-items: center; }
+}

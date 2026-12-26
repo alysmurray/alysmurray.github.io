@@ -32,13 +32,15 @@ const ogImage = new URL(`${base}${image}`, siteUrl).href;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WT3PVGJPK3"></script>
+    <!-- Keep local previews out of production reports. -->
+    {import.meta.env.PROD && <script async src="https://www.googletagmanager.com/gtag/js?id=G-WT3PVGJPK3"></script>}
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-WT3PVGJPK3');
+      if (['alysmurray.com', 'www.alysmurray.com'].includes(location.hostname)) {
+        gtag('js', new Date());
+        gtag('config', 'G-WT3PVGJPK3');
+      }
     </script>
 
     <!-- Preconnect to Google Fonts for faster loading -->
@@ -138,26 +140,43 @@ const ogImage = new URL(`${base}${image}`, siteUrl).href;
         }, { passive: true });
       })();
 
-      // Pre-order and retailer link tracking
+      // Separate book discovery, opening retailer options and leaving for a store.
+      const bookTitles = {
+        'the-girlfriend-exxxperience': 'The Girlfriend Exxxperience',
+        'a-little-buzzed': 'A Little Buzzed'
+      };
+      const pageSlug = path => path.split('/').filter(Boolean).pop();
       document.addEventListener('click', function(e) {
         const link = e.target.closest('a');
-        if (!link) return;
+        if (!link || typeof gtag !== 'function') return;
 
-        const href = link.href || '';
-        const text = link.textContent || '';
-
-        const local = link.origin === location.origin;
-        if (local && link.pathname.endsWith('/free-ebook/')) {
-          gtag('event', 'free_ebook_click', { placement: link.closest('nav') ? 'navigation' : 'slide_in' });
+        const href = link.href;
+        const currentBook = bookTitles[pageSlug(location.pathname)];
+        const placement = link.closest('[data-placement]')?.dataset.placement ||
+          (link.closest('#newsletter-offer') ? 'slide_in' : link.closest('header') ? 'navigation' : 'page');
+        if (link.protocol === 'mailto:') {
+          gtag('event', 'contact_click', { source_path: location.pathname });
+          return;
         }
-
-        if (local && link.pathname.endsWith('/the-girlfriend-exxxperience/')) {
-          if (typeof gtag === 'function') {
-            gtag('event', 'preorder_click', {
-              link_text: text.trim(),
-              link_url: href
+        if (currentBook && link.hostname === 'www.penguinrandomhouse.com' && link.hash === '#excerpt') {
+          gtag('event', 'sample_click', { book_title: currentBook });
+          return;
+        }
+        if (link.origin === location.origin) {
+          const slug = pageSlug(link.pathname);
+          const title = bookTitles[slug];
+          if (slug === 'free-ebook') {
+            gtag('event', 'free_ebook_click', { placement });
+          } else if (title && currentBook === title && ['#preorder', '#retailers'].includes(link.hash)) {
+            gtag('event', 'retailer_options_click', { book_title: title });
+          } else if (title && currentBook !== title) {
+            gtag('event', 'book_detail_click', {
+              book_title: title,
+              placement,
+              source_path: location.pathname
             });
           }
+          return;
         }
 
         // Track retailer clicks
@@ -171,13 +190,12 @@ const ogImage = new URL(`${base}${image}`, siteUrl).href;
         };
 
         for (const [domain, name] of Object.entries(retailers)) {
-          if (href.includes(domain)) {
-            if (typeof gtag === 'function') {
-              gtag('event', 'retailer_click', {
-                retailer: name,
-                link_url: href
-              });
-            }
+          if (link.hostname === domain || link.hostname.endsWith('.' + domain)) {
+            gtag('event', 'retailer_click', {
+              book_title: currentBook,
+              retailer: name,
+              link_url: href
+            });
             break;
           }
         }

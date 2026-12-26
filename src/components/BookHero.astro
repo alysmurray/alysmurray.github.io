@@ -1,0 +1,46 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  action: string;
+  target: string;
+  sampleUrl?: string;
+}
+const { title, description, action, target, sampleUrl } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const split = title.lastIndexOf(' ');
+---
+
+<section class="book-backdrop section-space text-white">
+  <div class="mx-auto grid grid-cols-1 max-w-6xl items-center gap-12 px-6 md:grid-cols-2 md:gap-16">
+    <div class="book-glow order-last w-72 max-w-full justify-self-center md:order-first md:w-80 md:justify-self-end">
+      <slot name="cover" />
+    </div>
+    <div class="min-w-0 text-center md:text-left">
+      <h1 class="text-white">
+        {title.slice(0, split)} <span class="block">{title.slice(split + 1)}</span>
+        <span class="mt-3 block text-3xl font-medium md:text-4xl">by <a href={`${base}about/`} class="underline decoration-white/40 underline-offset-4 hover:decoration-white">Alys Murray</a></span>
+      </h1>
+      <p class="mx-auto mt-6 text-lg leading-relaxed text-white/90 md:mx-0">{description}</p>
+      <p class="my-6"><slot name="availability" /></p>
+      <div class="flex flex-wrap items-center justify-center gap-3 md:justify-start">
+        <a class="site-button min-w-40 bg-white text-[#243551] hover:bg-cream" href={target}>{action}</a>
+        {sampleUrl && <a class="underline underline-offset-4" href={sampleUrl}>Read Sample</a>}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @reference "../styles/global.css";
+  .site-button { padding-inline: 1.25rem; }
+  h1 { font-size: clamp(2rem, 10vw, 3.5rem); line-height: 1.12; }
+  @media (min-width: 768px) {
+    h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+  }
+  .book-glow :global(img) {
+    @apply w-full h-auto rounded-2xl shadow-2xl motion-safe:transition-transform duration-500 motion-safe:hover:scale-105;
+    aspect-ratio: 700 / 1080;
+    object-fit: contain;
+  }
+</style>
